@@ -1,0 +1,28 @@
+.strike-price {
+    text-decoration: line-through;
+    text-decoration-color: #666;
+    text-decoration-thickness: 1px;
+    font-size: smaller;
+    line-height: 0.5;
+}
+
+.card {
+    border-radius: 0 !important;
+    border: 1px solid #333 !important;
+}
+
+.card-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-weight: bold;
+}
+
+.card-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.9rem;
+}
