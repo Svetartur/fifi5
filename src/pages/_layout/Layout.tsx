@@ -1,10 +1,20 @@
-import { useContext } from 'react';
+import { useContext, useEffect } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import './ui/Layout.css';
 import AppContext from '../../features/_context/AppContext';
+import { clearRememberedUser } from '../../entities/user/lib/UserLib';
 
 export default function Layout() {
-    const {cart} = useContext(AppContext);
+    const {cart, user, setUser, isLoading} = useContext(AppContext);
+
+    const logoutClick = () => {
+        clearRememberedUser();
+        setUser(undefined);
+    }
+
+    useEffect(() => {
+        document.body.style.overflow = isLoading ? "hidden" : "auto";
+    }, [isLoading]);
 
     return <>    
     <nav className="navbar navbar-expand-sm navbar-dark bg-dark">
@@ -29,19 +39,27 @@ export default function Layout() {
                     </li>                     
                 </ul>
                 <form className="d-flex" role="search">
-                    <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-                    <button className="btn btn-outline-light" type="button">Search</button>
+                    <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search" style={{ borderRadius: 0 }}/>
+                    <button className="btn btn-outline-light" type="button" style={{ borderRadius: 0 }}>Search</button>
                 </form>             
-                <span className="nav-item">
-                    <Link to="/auth" className="nav-link"><i className="bi bi-person-square"></i></Link>
-                </span>  
+                <div className="d-flex align-items-center">
+                    <span className="nav-item">
+                        <Link to="/auth" className="nav-link" title={user ? "Кабінет користувача" : "Вхід до сайту"}>
+                            <i className="bi bi-person-square fs-5"></i>
+                        </Link>
+                    </span>
+                    {user && <span className="nav-item ms-2" role='button' style={{ color: '#aaa', cursor: 'pointer' }} onClick={logoutClick}>
+                        <i className="bi bi-box-arrow-right fs-4"></i>
+                    </span>}
+                </div>  
 
             </div>
         </div>
     </nav>
 
-    <main>
+    <main style={{ position: 'relative' }}>
         <Outlet />
+        {isLoading && <div className='preloader'><img src="/img/loading.gif" alt="loading" /></div>}
     </main>    
     
     <footer className='bg-dark text-light p-3 text-center'>

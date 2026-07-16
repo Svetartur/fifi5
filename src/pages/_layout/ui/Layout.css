@@ -25,3 +25,20 @@ footer {
     top:0;
     font-size: smaller;
 }
+.preloader {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 95vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.preloader img {
+    max-width: 100px;
+    max-height: 100px;
+}

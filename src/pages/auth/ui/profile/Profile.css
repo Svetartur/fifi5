@@ -1,0 +1,14 @@
+.profile-container {
+    max-width: 500px;
+    margin: 0 auto;
+    font-family: monospace;
+}
+.profile-info-card {
+    border: 1px solid #444;
+}
+.delete-profile-section {
+    border: 1px dashed #dc3545 !important;
+}
+.fs-7 {
+    font-size: 0.85rem;
+}

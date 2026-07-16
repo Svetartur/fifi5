@@ -9,6 +9,17 @@ const AppContext = createContext<IAppContext>({
     setCart(_) {
         throw "setCart: Not implemented";
     },
+    user: undefined,
+    setUser(_) {
+        throw "setUser: Not implemented";
+    },
+    isLoading: false,
+    setLoading(_) {
+        throw "setLoading: Not implemented";
+    },
+    showAlert(_) {
+        throw "showAlert: Not implemented";
+    },
 });
 
 export default AppContext;
